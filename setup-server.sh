@@ -267,9 +267,18 @@ if [[ "$WITH_ZSH" -eq 1 ]]; then
   done
 
   # Also unconditional in .zshrc, so it has to exist before the shell is usable.
-  if ! command -v starship >/dev/null; then
-    curl -fsSL https://starship.rs/install.sh \
-      | sh -s -- --yes --bin-dir "$HOME/.local/bin"
+  # Installed on every run to keep it current, like the plugins above, since
+  # nothing else updates it here. The installer's own output is a page of setup
+  # advice for other shells, so it's hidden and only a version change is shown.
+  # A failed update leaves the existing starship in place.
+  starship_bin="$HOME/.local/bin/starship"
+  starship_version_before="$("$starship_bin" --version 2>/dev/null | head -n 1 || true)"
+  curl -fsSL https://starship.rs/install.sh \
+    | sh -s -- --yes --bin-dir "$HOME/.local/bin" >/dev/null \
+    || echo "WARNING: starship install failed - see above"
+  starship_version_after="$("$starship_bin" --version 2>/dev/null | head -n 1 || true)"
+  if [[ "$starship_version_before" != "$starship_version_after" ]]; then
+    echo "  installed $starship_version_after"
   fi
 
   link "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
