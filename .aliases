@@ -10,6 +10,7 @@ alias buu='bundle update --bundler'
 # Rspec
 alias test='bundle exec rspec --format progress --order rand'
 alias docs='bundle exec rspec --format documentation --order defined'
+alias prspecs="git diff --name-only --diff-filter=d origin/master...HEAD -- '*_spec.rb' | NO_COVERAGE=1 xargs bundle exec rspec --format documentation --order defined"
 
 # Git push/pull
 alias gs='git status -sb' # small status with symbols
