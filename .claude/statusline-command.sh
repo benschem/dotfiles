@@ -3,14 +3,14 @@ input=$(cat)
 
 cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd // empty')
 model=$(echo "$input" | jq -r '.model.display_name // empty')
-used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
+effort_level=$(echo "$input" | jq -r '.effort.level // empty')
 input_tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // empty')
-output_tokens=$(echo "$input" | jq -r '.context_window.total_output_tokens // empty')
-window_size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
+cache_expires_at=$(echo "$input" | jq -r '.prompt_cache.expires_at // empty')
+cache_warm_until=$(echo "$input" | jq -r '.prompt_cache.expires_at // empty | strflocaltime("%H:%M")')
 
 # Shorten home directory to ~
 home="$HOME"
-short_cwd="${cwd/#$home/~}"
+short_cwd="${cwd/#$home/\~}"
 
 # Git branch (skip optional locks)
 git_branch=""
@@ -34,30 +34,15 @@ format_tokens() {
   fi
 }
 
-# Context + tokens
-ctx=""
-if [ -n "$used_pct" ] && [ "$used_pct" != "null" ]; then
-  total_tokens=""
-  if [ -n "$input_tokens" ] && [ "$input_tokens" != "null" ] && [ -n "$output_tokens" ] && [ "$output_tokens" != "null" ]; then
-    total_tokens=$(( input_tokens + output_tokens ))
-  fi
-  t_used=$(format_tokens "$total_tokens")
-  t_max=$(format_tokens "$window_size")
-  if [ -n "$t_used" ] && [ -n "$t_max" ]; then
-    ctx="${t_used}/${t_max} (${used_pct}%)"
-  else
-    ctx="${used_pct}%"
-  fi
-fi
-
 # Brighter colors: normal intensity, subtle hues
-# 90=gray, 36=cyan, 35=magenta, 33=yellow
+# 90=gray, 36=cyan, 35=magenta, 33=yellow, 31=red
 pipe="\033[90m | \033[0m"
 parts=()
 [ -n "$short_cwd" ] && parts+=("\033[36m${short_cwd}\033[0m")
 [ -n "$git_branch" ] && parts+=("\033[35m${git_branch}\033[0m")
-[ -n "$model" ] && parts+=("\033[33m${model}\033[0m")
-[ -n "$ctx" ] && parts+=("\033[90m${ctx}\033[0m")
+model_label="$model"
+[ -n "$effort_level" ] && model_label+=" (${effort_level})"
+[ -n "$model" ] && parts+=("\033[90m${model_label}\033[0m")
 
 # Join with pipes
 result=""
@@ -68,4 +53,30 @@ for i in "${!parts[@]}"; do
   result+="${parts[$i]}"
 done
 
+# Context gets its own row so a narrow window can't cut it off. The thresholds are
+# absolute token counts because, as a share of the 1M window, 300k looks roomy.
+context_line=""
+if [ -n "$input_tokens" ]; then
+  context_colour="\033[90m"
+  if [ "$input_tokens" -ge 200000 ]; then
+    context_colour="\033[31m"
+  elif [ "$input_tokens" -ge 150000 ]; then
+    context_colour="\033[33m"
+  fi
+  context_text="ctx $(format_tokens "$input_tokens")"
+  # Once the cache is cold, the next message writes the whole context to it again. Claude Code
+  # reruns this script when expires_at passes, so it flips to cold while the session is idle.
+  if [ -n "$cache_expires_at" ]; then
+    if [ "$(date +%s)" -ge "$cache_expires_at" ]; then
+      context_text+=" · cold"
+    else
+      context_text+=" · warm till ${cache_warm_until}"
+    fi
+  fi
+  context_line="${context_colour}${context_text}\033[0m"
+fi
+
 printf "%b" "$result"
+if [ -n "$context_line" ]; then
+  printf "\n%b" "$context_line"
+fi
