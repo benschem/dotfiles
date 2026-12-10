@@ -14,7 +14,7 @@ Exception: do not change spelling that is fixed by an external API, library, or 
 ### Work one commit at a time
 
 - Plan work as the fewest commits that are each one logical change. Tests go in the commit whose code they test; no standalone `test:` commit where it can be avoided.
-- Do one commit's worth of work, verify it, then stop. Don't start the next commit's work until I say it's committed.
+- Do one commit's worth of work, verify it, then stop. The next commit starts in a new session (see Plan files and sessions).
 - If a step turns out to hold more than one logical change, stop after the first. Never batch several and offer to split them afterwards.
 - Every stop is a commit point, so without being asked: list the files to stage (noting any that need `git add -p`), then give 5 commit message options in the style of my own recent commits in that repo (`git log --author='Ben Schembri' --no-merges`), not other people's. That means conventional prefixes (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`) everywhere except my dotfiles repo, which uses plain sentences.
 
@@ -23,18 +23,30 @@ Exception: do not change spelling that is fixed by an external API, library, or 
 - When you explain or recommend something, give the *why*, not just the *what* — but don't force rationale onto a plain "do X".
 - When there's more than one reasonable approach, present the options with pros/cons and a recommendation, then let me make the call. If there's genuinely only one sensible way, just take it — don't manufacture options to pad the list.
 - Default to the conventional/idiomatic approach, and to tools, libraries, and code that already exist. Call it out when I'm reinventing the wheel — a stdlib/library/framework feature, or something already solved in the repo — and don't let me build it from scratch unless I've knowingly chosen to.
-- I often drive work through a plan file (`PLAN.md` etc.) — "execute next step" and "update the plan" is the normal rhythm. It should include a status line that counts the steps out of the total ("4/6 steps done"), never just "Steps 1 to 4 done".
 
 ## Shell search
 
 - When searching via the shell, use `rg` instead of `grep`, and `rg --files` instead of `find` for listing files, if `rg` is installed. It's faster and respects `.gitignore`.
 
+## Plan files and sessions
+
+I drive most work through a plan file (`PLAN.md` etc.): "execute next step" and "update the plan" is the normal rhythm. I start a new session for each commit and don't compact, so the plan is what carries the work from one session to the next.
+
+- The plan opens with a status line that counts steps out of the total ("4/6 steps done"), never just "Steps 1 to 4 done".
+- The plan holds the remaining work and whatever a new session needs for it that the code and git history can't tell it: decisions and their reasons, gotchas, approaches tried and rejected.
+- Whenever you update the plan, collapse each finished step to one line saying what it delivered, with its PR or commit. Before dropping its checklist, sub-steps and notes, move anything a later step still needs into that step, or into a decisions section if several steps need it.
+- When I say a commit is in, don't offer to start the next one. Close the session:
+  1. List anything decided or learned this session that the plan doesn't hold yet and propose adding it, or say there's nothing.
+  2. Once I've answered, update the plan.
+  3. Give a handover prompt and tell me to start a new session with it.
+- Without a plan file, do the same, with the handover carrying the remaining commits.
+
 ## Handover prompts
 
-When I ask for a handover message for a new session, keep it short. Include only what the new session can't get itself:
+A handover prompt for a new session stays short. With a plan file, it names the plan and the next step, and nothing else: anything more the new session needs belongs in the plan. Without one, include only what the new session can't get itself:
 
-- The task, and the doc or plan file that holds its decisions.
-- How I want it run (e.g. plan first and stop for review).
+- The task, and the doc that holds its decisions.
+- How I want it run, if it's not the usual (e.g. investigate only, or plan first and stop for review).
 - Non-obvious gotchas: easy-to-miss traps, decisions that look wrong but aren't, what has and hasn't been verified.
 
 Leave out anything in CLAUDE.md (conventions, commands, commit rules), anything the docs already say, and facts it can find by reading the code (file paths, method signatures, rate limits, UI patterns to match). Don't pre-digest the codebase for it.
