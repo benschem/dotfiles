@@ -12,3 +12,7 @@
 # this, a project that pins its version only in one of those quietly runs on the
 # global version instead.
 idiomatic_version_file_enable_tools = ["node", "ruby"]
+
+[tools]
+node = "26"
+ruby = "4.0"
