@@ -240,6 +240,9 @@ link "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 # Symlink starship config
 link "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
 
+# Symlink global mise config: settings, and default tool versions
+link "$DOTFILES_DIR/mise-global.toml" "$HOME/.config/mise/config.toml"
+
 # Symlink ghostty config
 link "$DOTFILES_DIR/ghostty.config" "$HOME/.config/ghostty/config"
 

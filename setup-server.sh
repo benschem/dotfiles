@@ -326,5 +326,5 @@ esac
 
 echo
 echo "Deliberately not installed: Homebrew, VS Code settings, launchd jobs,"
-echo "Ruby/rbenv/nvm tooling, and the Claude Code config. Those are"
+echo "mise with its Ruby and Node versions, and the Claude Code config. Those are"
 echo "workstation concerns - see setup.sh."

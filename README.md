@@ -36,7 +36,7 @@ That takes seconds and only touches config. To also install every package in the
 
 ### What it does
 
-- Symlinks config into place: `.zshrc`, `.aliases`, `.gitconfig`, `.gitignore_global`, `.vimrc`, `.rspec`, `starship.toml`, `ghostty.config`, VS Code `settings.json`, `.ssh/config`, and the Claude Code config plus the skills and output styles I wrote
+- Symlinks config into place: `.zshrc`, `.aliases`, `.gitconfig`, `.gitignore_global`, `.vimrc`, `.rspec`, `starship.toml`, `mise-global.toml`, `ghostty.config`, VS Code `settings.json`, `.ssh/config`, and the Claude Code config plus the skills and output styles I wrote
 - Seeds `~/.gitconfig.local` with my identity, and wires in the workstation-only git settings (see Git config below)
 - Clones the three zsh plugins and installs starship
 - Symlinks everything in `bin/` onto `PATH` via `~/.local/bin`
@@ -59,10 +59,10 @@ gh auth login -s 'user:email' -w
 
 Install a NerdFont [like this](https://github.com/romkatv/powerlevel10k?tab=readme-ov-file#meslo-nerd-font-patched-for-powerlevel10k) and set it in the terminal, or starship's icons won't render. Not needed in Ghostty, which embeds Symbols Nerd Font and falls back to it for any glyph the chosen font lacks - this is only for MacOS Terminal and anything else that doesn't.
 
-Language toolchains, which are version-managed per project and not worth pinning here:
+Language toolchains. mise, from the Brewfile, installs whatever version a project pins when you run `mise install` in it. The defaults for outside a project go in `mise-global.toml` via `mise use -g`:
 
-- `rbenv` and `ruby`, then `bundler` and global gems: `gem install pry-byebug rake rails rspec rubocop-performance`
-- `nvm`, `node`, and `yarn`
+- `mise use -g ruby@<version>`, then `bundler` and global gems: `gem install pry-byebug rake rails rspec rubocop-performance`
+- `mise use -g node@<version>`, then `yarn`
 - `sqlite` and `postgres`
 
 ## Server - Debian/Ubuntu

@@ -1,6 +1,6 @@
 # Requires:
 # - zsh installed
-# - rbenv, nvm, starship installed
+# - mise, starship installed
 # - nerd font set in terminal (for starship icons)
 # - .config/zsh with the zsh plugins cloned (setup.sh / setup-server.sh --with-zsh do this)
 
@@ -71,45 +71,11 @@ add-zsh-hook preexec remind-function-shortcuts
 mkdir -p "$HOME/bin"
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 
-# Add rbenv to the path (to manage Ruby versions)
-export PATH="${HOME}/.rbenv/bin:${PATH}"
-
-# "Warm up" rbenv -v so it loads better for starship
-command -v rbenv > /dev/null && zsh-defer eval "$(rbenv init -)"
-
-# Load nvm (to manage node versions)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && zsh-defer source "$NVM_DIR/nvm.sh" # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && zsh-defer source "$NVM_DIR/bash_completion" # This loads nvm bash_completion
-
-# Switch node versions to match the .nvmrc of whatever directory you're in,
-# falling back to the default version outside a project.
-load-nvmrc() {
-  if command -v nvm > /dev/null; then
-    local node_version="$(nvm version)"
-    local nvmrc_path="$(nvm_find_nvmrc)"
-
-    if [ -n "$nvmrc_path" ]; then
-      local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-      if [ "$nvmrc_node_version" = "N/A" ]; then
-        nvm install
-      elif [ "$nvmrc_node_version" != "$node_version" ]; then
-        nvm use --silent
-      fi
-    elif [ "$node_version" != "$(nvm version default)" ]; then
-      nvm use default --silent
-    fi
-  fi
-}
-
-# Deferred, and in this order: zsh-defer runs its queue first-in-first-out, so
-# these land after the `zsh-defer source nvm.sh` above and nvm actually exists
-# by the time load-nvmrc runs.
-zsh-defer autoload -U add-zsh-hook
-zsh-defer add-zsh-hook chpwd load-nvmrc
-zsh-defer load-nvmrc
-
+# mise manages Ruby and Node versions. Its prompt hook puts whatever the current
+# project pins onto PATH, falling back to the global versions in
+# ~/.config/mise/config.toml (mise-global.toml in this repo) outside a project.
+# Guarded because servers get this .zshrc without mise.
+command -v mise > /dev/null && eval "$(mise activate zsh)"
 
 # LANG only. LC_ALL overrides every individual LC_* category and cannot be selectively undone
 export LANG=en_AU.UTF-8

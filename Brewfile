@@ -40,14 +40,14 @@ brew "libsass"
 brew "llvm"
 # Clone of ls with colorful output, file type icons, and more
 brew "lsd"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
 # Process manager for Procfile-based applications and tmux
 brew "overmind"
 # Object-relational database system
 brew "postgresql@15", restart_service: :changed, link: true
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.11"
-# Ruby version manager
-brew "rbenv"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Static analysis and lint tool, for (ba)sh scripts

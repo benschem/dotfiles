@@ -1,0 +1,14 @@
+# Global mise config. setup.sh symlinks it to ~/.config/mise/config.toml.
+#
+# Not named mise.toml or mise/config.toml: mise reads those names as project
+# config, so it would treat this repo as a project and refuse to load it until
+# trusted.
+#
+# `mise use -g` and `mise settings add` write into this file through the
+# symlink. On the work laptop, check the diff before committing.
+
+[settings]
+# Also read .ruby-version and .nvmrc, which mise ignores by default. Without
+# this, a project that pins its version only in one of those quietly runs on the
+# global version instead.
+idiomatic_version_file_enable_tools = ["node", "ruby"]
