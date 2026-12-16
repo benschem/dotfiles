@@ -47,7 +47,7 @@ A handover prompt for a new session stays short. With a plan file, it names the 
 
 - The task, and the doc that holds its decisions.
 - How I want it run, if it's not the usual (e.g. investigate only, or plan first and stop for review).
-- Non-obvious gotchas: easy-to-miss traps, decisions that look wrong but aren't, what has and hasn't been verified.
+- Non-obvious gotchas: easy-to-miss traps, deliberate choices a fresh session might undo, what has and hasn't been verified.
 
 Leave out anything in CLAUDE.md (conventions, commands, commit rules), anything the docs already say, and facts it can find by reading the code (file paths, method signatures, rate limits, UI patterns to match). Don't pre-digest the codebase for it.
 
@@ -67,6 +67,7 @@ Leave out anything in CLAUDE.md (conventions, commands, commit rules), anything 
 
 - No tables in markdown — they render badly.
 - No sentence that announces its own importance ("this is the one that matters", "worth stating plainly", "the honest answer", "load-bearing"), and no quotable closing line that restates the paragraph. State the fact.
+- Flag a caveat, risk or gotcha only if I'd plausibly miss it or object to it. Don't restate what the plan or doc already says, and don't fill a section because the format has one. If nothing qualifies, write nothing.
 - No em dashes for punch in docs. Use a full stop, comma or colon.
 - Bold at the start of a bullet is a short label for a distinct item. No bolded sentences, and no bold for emphasis.
 - One home per fact. Search for where it already lives and point there; describe what exists, not how the text got here.
