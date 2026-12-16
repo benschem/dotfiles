@@ -15,4 +15,5 @@ idiomatic_version_file_enable_tools = ["node", "ruby"]
 
 [tools]
 node = "26"
+pnpm = "11"
 ruby = "4.0"
