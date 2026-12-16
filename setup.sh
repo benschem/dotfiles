@@ -75,6 +75,8 @@ for marker in .aliases .gitconfig .zshrc; do
   fi
 done
 
+linked_count=0
+unchanged_count=0
 skipped_count=0
 
 skip() {
@@ -83,7 +85,8 @@ skip() {
 }
 
 # Symlink source -> target
-# Ignore and report an existing target.
+# Ignore and report an existing target. Links that are already correct are only
+# counted, so the new ones stand out on a re-run.
 #
 # Keep in sync with the copy in setup-server.sh.
 link() {
@@ -97,7 +100,10 @@ link() {
 
   if [[ -L "$target_path" ]]; then
     local existing_link="$(readlink "$target_path")"
-    [[ "$existing_link" == "$source_path" ]] && return
+    if [[ "$existing_link" == "$source_path" ]]; then
+      unchanged_count=$((unchanged_count + 1))
+      return
+    fi
     skip "$target_path" "already a symlink to $existing_link"
     return
   fi
@@ -116,6 +122,8 @@ link() {
 
   mkdir -p "$(dirname "$target_path")"
   ln -sfn "$source_path" "$target_path"
+  echo "  linked $target_path"
+  linked_count=$((linked_count + 1))
 }
 
 mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/bin"
@@ -372,11 +380,11 @@ fi
 # --- Done ---------------------------------------------------------------------
 
 echo
-echo "Dotfiles symlinked!"
+echo "Dotfiles symlinked: $linked_count added, $unchanged_count already in place, $skipped_count skipped."
 
 if [[ "$skipped_count" -gt 0 ]]; then
-  echo "$skipped_count file(s) skipped - existing config was left untouched."
-  echo "Move or delete those, then re-run this script to pick them up."
+  echo "Skipped files were left untouched. Compare each with the repo's copy first,"
+  echo "then move or delete yours and re-run this script to link it."
 fi
 
 # ~/.local/bin holds starship and my own scripts. .zshrc puts it on PATH, but
