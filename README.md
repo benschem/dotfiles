@@ -7,6 +7,8 @@ My personal dotfiles and setup scripts for bootstrapping a machine with my prefe
 
 Safe to re-run. Doesn't overwrite existing config.
 
+Re-run it after pulling. A pull can add a new symlink, and a tool used before the symlink exists can create its own file there, which this script then skips. If that happens, move anything you need from that file into the repo copy, delete it, and re-run.
+
 ## Workstation - macOS
 
 ### Prerequisites
