@@ -188,6 +188,12 @@ bindkey '^[[F' end-of-line
 # (macOS-only) Prevent Homebrew from reporting - https://github.com/Homebrew/brew/blob/master/docs/Analytics.md
 export HOMEBREW_NO_ANALYTICS=1
 
+# Make sharp, the Node image library Astro uses, install with its own bundled
+# libvips. When it finds a system libvips, like the vips in the Brewfile, it
+# tries to compile itself against that instead, and fails in any project
+# without node-gyp. Only read at install time.
+export SHARP_IGNORE_GLOBAL_LIBVIPS=1
+
 # Determine which text editor to open when an editor is needed
 # Fallback to vim on servers and then nano
 if [ -n "$SSH_CONNECTION" ]; then
