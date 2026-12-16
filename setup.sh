@@ -224,8 +224,8 @@ if ! grep -qF "$workstation_include" "$HOME/.gitconfig.local"; then
 fi
 
 # Symlink the global gitignore that .gitconfig's excludesfile points at. Note
-# this is .gitignore_global, not this repo's own .gitignore - see Git config in
-# the README for why they're separate.
+# this is .gitignore_global, not this repo's own .gitignore - see
+# docs/git-config.md for why they're separate.
 link "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
 
 # Symlink rspec config
@@ -296,7 +296,7 @@ for skill in "$DOTFILES_DIR"/.claude/skills/*/; do
   link "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
 done
 
-# Symlink BuildKit config - caps the Docker build cache (see README)
+# Symlink BuildKit config - caps the Docker build cache (see docs/maintenance-jobs.md)
 link "$DOTFILES_DIR/buildkitd.toml" "$HOME/.config/buildkit/buildkitd.toml"
 
 # Symlink my own scripts onto PATH. Globbed so a new script in bin/ is picked up
