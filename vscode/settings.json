@@ -152,9 +152,11 @@
   },
   "typescript.updateImportsOnFileMove.enabled": "always",
   "rubyLsp.linters": ["rubocop"],
+  "rubyLsp.rubyVersionManager": { "identifier": "mise" },
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "diffEditor.ignoreTrimWhitespace": false,
   "git.blame.editorDecoration.enabled": true,
   "git.blame.statusBarItem.template": "${authorName} (${authorDateAgo}) ${subject}",
   "workbench.colorTheme": "Pitch Black",
+  "git.suggestSmartCommit": false,
 }
