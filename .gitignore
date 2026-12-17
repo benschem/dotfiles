@@ -5,8 +5,10 @@
 # is specific to the dotfiles repo, which is why it isn't in that file: these
 # paths only exist here because parts of ~ get symlinked back into the repo.
 
-# Server aliases and connection details
-.ssh/config
+# Server aliases and connection details. Ignores the whole folder rather than
+# just config, so a private key put here by mistake can't be committed.
+.ssh/*
+!.ssh/config.example
 
 # Claude Code secrets and state, in case more of ~/.claude ever gets symlinked in
 .claude/.credentials.json

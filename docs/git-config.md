@@ -15,7 +15,7 @@ Check what actually resolved with `git config --list --show-origin`. `git config
 ## Two gitignores, deliberately
 
 - `.gitignore_global`: symlinked to `~/.gitignore_global` and wired up by `excludesfile`. Applies to every repo on the machine: `.DS_Store`, tool caches, `**/.claude/settings.local.json`.
-- `.gitignore`: this repo only. `.ssh/config` and the Claude Code state paths, which exist here purely because parts of `~` get symlinked back in.
+- `.gitignore`: this repo only. Everything in `.ssh/` except `config.example`, and the Claude Code state paths, which exist here purely because parts of `~` get symlinked back in.
 
 These used to be one file, symlinked to `~/.gitignore` and doing both jobs. That meant `.ssh/config` was silently ignored in every repo, so in any project with that path it would never show up in `git status`, with nothing in the project to explain why.
 
