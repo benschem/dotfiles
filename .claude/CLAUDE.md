@@ -34,6 +34,8 @@ I drive most work through a plan file (`PLAN.md` etc.): "execute next step" and 
 
 - The plan opens with a status line that counts steps out of the total ("4/6 steps done"), never just "Steps 1 to 4 done".
 - The plan holds the remaining work and whatever a new session needs for it that the code and git history can't tell it: decisions and their reasons, gotchas, approaches tried and rejected.
+- In a plan, every claim that a decision or step rests on names its source and says only what that source says. Mark anything inferred or not read as "unchecked".
+- A plan's claims are leads, not evidence. Before recommending something or drafting a message from one, open its source.
 - Whenever you update the plan, collapse each finished step to one line saying what it delivered, with its PR or commit. Before dropping its checklist, sub-steps and notes, move anything a later step still needs into that step, or into a decisions section if several steps need it.
 - When I say a commit is in, don't offer to start the next one. Close the session:
   1. List anything decided or learned this session that the plan doesn't hold yet and propose adding it, or say there's nothing.
